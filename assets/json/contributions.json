@@ -1,40 +1,8 @@
 {
-  "lastUpdated": "2026-11-28T06:49:16.128Z",
+  "lastUpdated": "2026-11-29T06:11:05.731Z",
   "data": {
-    "totalContributions": 2677,
+    "totalContributions": 2686,
     "weeks": [
-      {
-        "contributionDays": [
-          {
-            "contributionCount": 0,
-            "date": "2025-11-23"
-          },
-          {
-            "contributionCount": 0,
-            "date": "2025-11-24"
-          },
-          {
-            "contributionCount": 1,
-            "date": "2025-11-25"
-          },
-          {
-            "contributionCount": 0,
-            "date": "2025-11-26"
-          },
-          {
-            "contributionCount": 5,
-            "date": "2025-11-27"
-          },
-          {
-            "contributionCount": 11,
-            "date": "2025-11-28"
-          },
-          {
-            "contributionCount": 0,
-            "date": "2025-11-29"
-          }
-        ]
-      },
       {
         "contributionDays": [
           {
@@ -1694,8 +1662,16 @@
             "date": "2026-11-27"
           },
           {
-            "contributionCount": 0,
+            "contributionCount": 2,
             "date": "2026-11-28"
+          }
+        ]
+      },
+      {
+        "contributionDays": [
+          {
+            "contributionCount": 7,
+            "date": "2026-11-29"
           }
         ]
       }
