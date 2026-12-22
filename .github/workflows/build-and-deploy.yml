@@ -37,7 +37,7 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add ./index.html ./assets/css/bundle.min.css ./assets/js/bundle.min.js
+          git add ./index.html ./assets/css/bundle.min.css ./assets/js/bundle.min.js ./assets/dist/scene.min.js
           if git diff --staged --quiet; then
             echo "No changes to commit - bundles are already up to date"
           else

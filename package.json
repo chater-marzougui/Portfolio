@@ -18,9 +18,11 @@
   },
   "homepage": "https://github.com/chater-marzougui/Portfolio#readme",
   "dependencies": {
+    "clean-css": "^5.0.0",
+    "esbuild": "^0.28.2",
     "fs-extra": "^10.0.0",
     "path": "^0.12.7",
-    "clean-css": "^5.0.0",
-    "terser": "^5.0.0"
+    "terser": "^5.0.0",
+    "three": "^0.188.0"
   }
 }

@@ -2,6 +2,7 @@ const fs = require("fs-extra");
 const path = require("path");
 const CleanCSS = require("clean-css");
 const { minify } = require("terser");
+const esbuild = require("esbuild");
 
 // Configuration
 const config = {
@@ -78,8 +79,21 @@ async function sortJsFilesByPriority(jsFiles) {
 
 async function build() {
   try {
+    // The three.js scene has its own bundle, loaded as a module
+    await esbuild.build({
+      entryPoints: ["./assets/three/main.js"],
+      outfile: "./assets/dist/scene.min.js",
+      bundle: true,
+      minify: true,
+      format: "esm",
+      target: "es2020",
+      legalComments: "none",
+    });
+    console.log("✅ 3D scene bundled.");
+
     let shouldWriteJs = true;
     let shouldWriteCss = true;
+    let modified = false;
 
     // Scan for CSS and JS files
     const cssFiles = await scanDirectory(config.cssDir, [".css"]);

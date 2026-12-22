@@ -1,239 +1,536 @@
 {
   "projects": [
     {
-      "title": "Samsar",
-      "technologies": "Flutter, Firebase, NOMINATIM, OverPass Turbo",
-      "description": "A Flutter application tailored for the Tunisian real estate market. It serves as a platform for homeowners and real estate agents to list properties while allowing buyers and renters to browse listings on an interactive map. The app’s flagship features are the many filters available, positioning, and search capabilities. Samsar aims to streamline property transactions and enhance transparency and accessibility.",
-      "links": [
-        {
-          "type": "github",
-          "url": "https://github.com/chater-marzougui/Samsar",
-          "label": "Repo Link",
-          "icon": "fa-brands fa-github"
-        }
+      "title": "Blumuna",
+      "categories": [
+        "AI",
+        "Web"
       ],
-      "cardBackStyle": "font-size: 15px;"
-    },
-    {
-      "title": "IndabaX 2024 Website",
-      "titleStyle": "font-size: 24px;",
-      "technologies": "Html, CSS, JavaScript",
-      "description": "A professional website made for the famous event IndabaX Tunisia, that was held on 18 & 19 May 2024, in supcom. It includes all the necessary preparations for hosting a website (MetaTags and Google SEO). made with Html, css and JavaScript.",
+      "technologies": "Go, TypeScript, React, MCP, PostgreSQL",
+      "description": "An agent-native presentation platform I built and run in production. Every edit, whether it comes from the browser, the CLI, the REST API or one of 80+ typed MCP tools, is a schema-validated, atomic and reversible operation. Agents never write files directly: they screenshot their own output to review it, and sessions are recorded for replay.",
+      "image": null,
+      "imageFit": "cover",
       "links": [
         {
           "type": "live",
-          "url": "https://www.indabaxtunisia.com/2024/",
-          "label": "Live Website",
-          "icon": "fa-solid fa-globe"
+          "url": "https://blumuna.com",
+          "label": "Live"
         }
       ],
-      "linksStyle": "height: 55px;",
-      "cardBackStyle": "font-size: 17px;"
+      "featured": 1,
+      "highlight": "80+ typed MCP tools",
+      "planet": {
+        "colors": [
+          "#12083a",
+          "#6a2cff",
+          "#ff8bf0"
+        ],
+        "style": "bands",
+        "size": 1.25,
+        "ring": true
+      }
     },
     {
-      "title": "MoodMuse",
-      "technologies": "Flutter, AI, ngrok",
-      "description": "This Flutter application utilizes the device's camera to capture an image of the user. The image is then processed by an AI model to analyze the user's mood. Based on that mood, the application generates a music playlist to enhance the emotional state. The integration of camera functionality, AI analysis, and music recommendation makes this app an immersive and personalized experience for users.",
+      "title": "TunisPark AI",
+      "categories": [
+        "AI",
+        "Web"
+      ],
+      "technologies": "YOLOv8, EasyOCR, LangChain, FastAPI, React",
+      "description": "A smart parking platform for Tunisia. It reads Arabic and Latin license plates (YOLOv8n fine-tuned on 6,176 images), applies access rules and tariffs, and shows it all on a real-time dashboard with a RAG assistant.",
+      "image": "assets/images/projects/tunispark.webp",
+      "imageFit": "cover",
       "links": [
         {
           "type": "github",
-          "url": "https://github.com/chater-marzougui/MoodMuse",
-          "label": "Application",
-          "icon": "fa-brands fa-github"
+          "url": "https://github.com/chater-marzougui/SmartParkTN",
+          "label": "Code"
         }
       ],
-      "linksStyle": "height: 55px;",
-      "cardBackStyle": "font-size: 15px;"
+      "featured": 2,
+      "highlight": "97.3% mAP@50 on plate detection",
+      "planet": {
+        "colors": [
+          "#04203a",
+          "#0a7cff",
+          "#8ff5ff"
+        ],
+        "style": "ocean",
+        "size": 1.0,
+        "ring": false
+      }
     },
     {
-      "title": "RC Car Controller",
-      "technologies": "Flutter, Arduino, HTTP Communication",
-      "description": "A Flutter application designed to provide remote control capabilities for RC cars equipped with ESP8266 or ESP32 microcontrollers. It offers intuitive control modes, including a Button Control Mode to Navigate and steer the RC car using on-screen buttons. Gyroscope Control Mode that Utilize the device's gyroscope sensor. With HTTP Communication to ensuring real-time responsiveness and control.",
-      "links": [
-        {
-          "type": "github",
-          "url": "https://github.com/chater-marzougui/Flutter-Car-Control_Http",
-          "label": "Arduino Code",
-          "icon": "fa-brands fa-github"
-        },
-        {
-          "type": "github",
-          "url": "https://github.com/chater-marzougui/ESP8266-Car-Control-with-http",
-          "label": "Application",
-          "icon": "fa-brands fa-github"
-        }
+      "title": "MLS-GOAT",
+      "categories": [
+        "AI",
+        "Web"
       ],
-      "linksStyle": "height: 50px;",
-      "cardBackStyle": "font-size: 15px;"
-    },
-    {
-      "title": "Chater CLI Tools",
-      "technologies": "PowerShell, GEMINI API",
-      "description": "A comprehensive suite of 16 powerful PowerShell scripts designed to supercharge your command-line workflow. The collection provides a robust toolkit for developers, automating everything from Git operations and secure secret management to system monitoring, networking tasks, and even direct interaction with Google's Gemini AI. Streamline your daily processes and boost your productivity directly from the terminal.",
-      "links": [
-        {
-          "type": "github",
-          "url": "https://github.com/chater-marzougui/Chater-CLI-Tools",
-          "label": "Repo Link",
-          "icon": "fa-brands fa-github"
-        }
-      ],
-      "cardBackStyle": "font-size: 15px;"
-    },
-    {
-      "title": "Skill Issue Check",
-      "technologies": "HTML, CSS, JavaScript, Python, GEMINI API",
-      "description": "A tool that uses gemini to analyze documents (text, pdf), understand them, cuts them into parts and makes Multi-Answer questions so you can test your knowledge, with a hosted interface to show questions, give feedback and track progress.",
-      "links": [
-        {
-          "type": "live",
-          "url": "https://chater-marzougui.github.io/Skill-Issue-Check/",
-          "label": "Live Link",
-          "icon": "fa-solid fa-globe"
-        },
-        {
-          "type": "github",
-          "url": "https://github.com/chater-marzougui/Skill-Issue-Check",
-          "label": "Repo Link",
-          "icon": "fa-brands fa-github"
-        }
-      ],
-      "cardBackStyle": "font-size: 17px;"
-    },
-    {
-      "title": "Real Time Sim of PV Performance Using PIL",
-      "titleStyle": "font-size: 21px;",
-      "technologies": "MATLAB, Simulink, Python, STM32",
-      "description": "A project focused on simulating the performance of photovoltaic panels in real-time using a processor-in-the-loop approach with MATLAB and Simulink. With PV Fault Detection System. This project combines Digital Twin technology with Processor-in-the-Loop (PIL) testing to provide comprehensive fault detection, AI-powered analytics (Random Forest, XGBoost, Gradient Boosting...), trained with python, and embedded system validation.",
-      "links": [
-        {
-          "type": "github",
-          "url": "https://github.com/chater-marzougui/Real-Time-Simulation-of-Photovoltaic-Panel-Performance-Using-Processor-in-the-Loop-Matlab",
-          "label": "Repo Link",
-          "icon": "fa-brands fa-github"
-        }
-      ],
-      "cardBackStyle": "font-size: 15px;"
-    },
-    {
-      "title": "Education Help Gemini",
-      "titleStyle": "font-size: 24px;",
-      "technologies": "HTML, CSS, JavaScript, GEMINI API",
-      "description": "A web application that uses Gemini to help students with their studies, a literal chatbot. It allows users to upload a document, which is then processed by Gemini, users then can you their document page by page and with gemini on the side explaining and answering questions.",
-      "links": [
-        {
-          "type": "live",
-          "url": "https://chater-marzougui.github.io/Education-Help-Gemini/",
-          "label": "Live Link",
-          "icon": "fa-solid fa-globe"
-        },
-        {
-          "type": "github",
-          "url": "https://github.com/chater-marzougui/Education-Help-Gemini",
-          "label": "Repo Link",
-          "icon": "fa-brands fa-github"
-        }
-      ],
-      "cardBackStyle": "font-size: 17px;"
-    },
-    {
-      "title": "The Flying Dutchman",
-      "titleStyle": "font-size: 30px;",
-      "technologies": "Flutter, Gemini AI API",
-      "description": "The Flying Dutchman is a Flutter-based mobile application that uses the Gemini AI API to provide users with instant answers to medical questions, specifically in the domain of human anatomy. Whether you're revising for an exam, teaching a class, or just curious, this app brings intelligent anatomy assistance right to your pocket.",
-      "links": [
-        {
-          "type": "github",
-          "url": "https://github.com/chater-marzougui/AI-Anatomy",
-          "label": "Repo Link",
-          "icon": "fa-brands fa-github"
-        }
-      ],
-      "cardBackStyle": "font-size: 16px;"
-    },
-    {
-      "title": "ScreenSolver",
-      "technologies": "Python, Tkinter, Gemini API",
-      "description": "A Python desktop utility for timed multiple-choice quizzes. It captures your screen every few seconds, sends it to Gemini to find the likely answer, and shows it in a tiny always-on-top, draggable overlay (countdown + answer) with global hotkeys and custom context. Built as a study aid.",
-      "links": [
-        {
-          "type": "github",
-          "url": "https://github.com/chater-marzougui/ScreenSolver",
-          "label": "Repo Link",
-          "icon": "fa-brands fa-github"
-        }
-      ],
-      "cardBackStyle": "font-size: 16px;"
-    },
-    {
-      "title": "Kaggle Lint",
-      "technologies": "TypeScript, WebAssembly, Pyodide",
-      "description": "A Chrome extension that lints Python right inside Kaggle notebooks, with no copy-pasting. Choose Ruff (WebAssembly) or Flake8 (Pyodide); it understands variables across cells, re-lints as you type, and click-to-jump takes you to the exact line. Runs entirely in your browser.",
-      "links": [
-        {
-          "type": "github",
-          "url": "https://github.com/chater-marzougui/kaggle-lint",
-          "label": "Repo Link",
-          "icon": "fa-brands fa-github"
-        }
-      ],
-      "cardBackStyle": "font-size: 16px;"
-    },
-    {
-      "title": "ClusterRoute",
-      "technologies": "React, TypeScript, Leaflet, Gemini API",
-      "description": "A privacy-first web app that turns errands like “ATM, coffee, pharmacy” into the shortest multi-stop route near you. Free-text search (Photon + Nominatim), Gemini or local parsing, Haversine route scoring, swappable stops on an interactive map, and EN/FR/AR with RTL. No backend; settings stay in your browser.",
-      "links": [
-        {
-          "type": "github",
-          "url": "https://github.com/chater-marzougui/ClusterRoute",
-          "label": "Repo Link",
-          "icon": "fa-brands fa-github"
-        }
-      ],
-      "cardBackStyle": "font-size: 16px;"
-    },
-    {
-      "title": "Form Filler",
-      "technologies": "JavaScript, Chrome Extension, Gemini API",
-      "description": "A Chrome extension (Manifest V3) that fills Google Forms and Microsoft Forms for you. Gemini 2.5 Flash matches your saved profile to each question: text, radio, checkbox, dropdown and date fields. Trigger it from the popup or a floating button, with a learning mode that improves future answers.",
-      "links": [
-        {
-          "type": "github",
-          "url": "https://github.com/chater-marzougui/Form-Filler",
-          "label": "Repo Link",
-          "icon": "fa-brands fa-github"
-        }
-      ],
-      "cardBackStyle": "font-size: 16px;"
-    },
-    {
-      "title": "MLS GOAT",
-      "technologies": "FastAPI, React, TypeScript, Docker, ONNX",
-      "description": "The platform behind the GOAT (Gathering Of AI Talent) hackathon. Teams submit image reconstructions (scored by PSNR) and ONNX models (benchmarked on a GPU service with Redis queues) through a Python SDK or web UI, with JWT auth, live leaderboard and an admin dashboard.",
+      "technologies": "FastAPI, React, Redis, Docker, ONNX",
+      "description": "The submission and scoring platform of the GOAT machine learning hackathon. GPU workers evaluated the ONNX models that participants submitted, with a leaderboard and an admin panel. It was used live during the event.",
+      "image": "assets/images/projects/MLS-GOAT.webp",
+      "imageFit": "cover",
       "links": [
         {
           "type": "github",
           "url": "https://github.com/chater-marzougui/MLS-GOAT",
-          "label": "Repo Link",
-          "icon": "fa-brands fa-github"
+          "label": "Code"
         }
       ],
-      "cardBackStyle": "font-size: 16px;"
+      "featured": 3,
+      "highlight": "Used live at the hackathon",
+      "planet": {
+        "colors": [
+          "#2a0630",
+          "#c21fb4",
+          "#ffc1f3"
+        ],
+        "style": "rock",
+        "size": 0.9,
+        "ring": false
+      }
+    },
+    {
+      "title": "PV Digital Twin",
+      "categories": [
+        "AI",
+        "Robotics"
+      ],
+      "technologies": "Simulink, STM32F4, Python, XGBoost, LSTM",
+      "description": "A real-time simulation of a photovoltaic microgrid with AI fault detection. The models run on an STM32F4 board and are validated through Processor-in-the-Loop testing over UART.",
+      "image": "assets/images/projects/pv_pipeline.svg",
+      "imageFit": "contain",
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/chater-marzougui/Real-Time-Simulation-of-Photovoltaic-Panel-Performance-Using-Processor-in-the-Loop-Matlab",
+          "label": "Code"
+        }
+      ],
+      "featured": 4,
+      "highlight": "98.9% fault classification accuracy",
+      "planet": {
+        "colors": [
+          "#3a1204",
+          "#ff7a1f",
+          "#ffe08a"
+        ],
+        "style": "lava",
+        "size": 1.05,
+        "ring": false
+      }
+    },
+    {
+      "title": "Kaggle Lint",
+      "categories": [
+        "Tools"
+      ],
+      "technologies": "TypeScript, WebAssembly, Pyodide",
+      "description": "A Chrome extension that lints Python inside Kaggle notebooks with Ruff or Flake8. It runs entirely in the browser, understands the whole notebook instead of single cells, and jumps to the exact line when you click a finding.",
+      "image": "assets/images/projects/kaggle-lint-overlay.webp",
+      "imageFit": "cover",
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/chater-marzougui/kaggle-lint",
+          "label": "Code"
+        }
+      ],
+      "featured": 5,
+      "highlight": "Ruff and Flake8, fully in the browser",
+      "planet": {
+        "colors": [
+          "#032a2c",
+          "#14b8a6",
+          "#c8fff4"
+        ],
+        "style": "ocean",
+        "size": 0.8,
+        "ring": false
+      }
+    },
+    {
+      "title": "ClusterRoute",
+      "categories": [
+        "Web",
+        "AI"
+      ],
+      "technologies": "React, TypeScript, Leaflet, Gemini API",
+      "description": "Type your errands, such as \"ATM, coffee, pharmacy\", and get the shortest route that covers them all near you. It runs in the browser with no backend.",
+      "image": "assets/images/projects/ClusterRoute.webp",
+      "imageFit": "cover",
+      "links": [
+        {
+          "type": "live",
+          "url": "https://chater-marzougui.github.io/ClusterRoute/",
+          "label": "Live"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/chater-marzougui/ClusterRoute",
+          "label": "Code"
+        }
+      ],
+      "featured": 6,
+      "highlight": "Privacy-first, no backend",
+      "planet": {
+        "colors": [
+          "#0a1450",
+          "#4367ff",
+          "#dfe6ff"
+        ],
+        "style": "ice",
+        "size": 0.95,
+        "ring": true
+      }
+    },
+    {
+      "title": "Serial Data Collector",
+      "categories": [
+        "Tools",
+        "Robotics",
+        "Web"
+      ],
+      "technologies": "React, TypeScript, Web Serial API",
+      "description": "Records data from any serial device (Arduino, ESP32, STM32, sensors) in the browser: configurable parsing rules, labelling, recording workflows, live charts and CSV export for machine learning datasets.",
+      "image": "assets/images/projects/serial-data-collector.webp",
+      "imageFit": "cover",
+      "links": [
+        {
+          "type": "live",
+          "url": "https://chater-marzougui.github.io/serial-data-collector/",
+          "label": "Live"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/chater-marzougui/serial-data-collector",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "title": "Tekthib",
+      "categories": [
+        "Web"
+      ],
+      "technologies": "React, TypeScript, WebSocket",
+      "description": "The Tunisian bluffing card game, online. Create a room, play with friends or bots, and call out the liars.",
+      "image": "assets/images/projects/tekthib.webp",
+      "imageFit": "cover",
+      "links": [
+        {
+          "type": "live",
+          "url": "https://chater-marzougui.github.io/Tekthib/",
+          "label": "Live"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/chater-marzougui/Tekthib",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "title": "Form Filler",
+      "categories": [
+        "AI",
+        "Tools"
+      ],
+      "technologies": "JavaScript, Chrome Extension, Gemini API",
+      "description": "A Chrome extension (Manifest V3) that fills Google Forms and Microsoft Forms for you. Gemini 2.5 Flash matches your saved profile to each question: text, radio, checkbox, dropdown and date fields. Trigger it from the popup or a floating button, with a learning mode that improves future answers.",
+      "image": "assets/images/projects/Form-Filler.webp",
+      "imageFit": "cover",
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/chater-marzougui/Form-Filler",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "title": "SupResto",
+      "categories": [
+        "Web"
+      ],
+      "technologies": "Next.js, TypeScript, PostgreSQL, Drizzle ORM",
+      "description": "Digital meal tickets for university canteens. It uses QR codes and existing student ID cards, and works offline first for canteens with unreliable internet.",
+      "image": null,
+      "imageFit": "cover",
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/chater-marzougui/sup-resto",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "title": "CraftHero",
+      "categories": [
+        "AI",
+        "Web"
+      ],
+      "technologies": "TypeScript, React, Generative AI",
+      "description": "A marketing assistant for artisans, built with a team. It turns simple product photos into styled scenes, writes captions and ads, and prepares targeted campaigns that a person approves before sending.",
+      "image": null,
+      "imageFit": "cover",
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/chater-marzougui/CraftHero",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "title": "OrangeHelper",
+      "categories": [
+        "Web",
+        "Tools"
+      ],
+      "technologies": "React, TypeScript, Electron, FastAPI",
+      "description": "An event platform for hackathons and workshops: an admin dashboard and a desktop app for participants, with real-time monitoring, team chat and content distribution.",
+      "image": null,
+      "imageFit": "cover",
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/chater-marzougui/OrangeHelper",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "title": "Hrayer",
+      "categories": [
+        "Mobile",
+        "AI"
+      ],
+      "technologies": "Flutter, IoT, AI",
+      "description": "A platform that connects rural women farmers in Tunisia with investors, using IoT crop monitoring and AI matchmaking.",
+      "image": "assets/images/projects/hrayer.webp",
+      "imageFit": "contain",
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/chater-marzougui/Hrayer",
+          "label": "Code"
+        }
+      ],
+      "highlight": "Top 5 hackathon finalist"
     },
     {
       "title": "Auto CV",
+      "categories": [
+        "AI",
+        "Tools"
+      ],
       "technologies": "Python, FastAPI, React, Gemini API, LaTeX",
       "description": "Generates a tailored CV and cover letter for any job description. It scrapes your GitHub repos, summarizes them with Gemini, matches the most relevant projects with sentence transformers and FAISS, then compiles PDFs through LaTeX. Live WebSocket progress and an application tracker included.",
+      "image": "assets/images/projects/Auto-CV.webp",
+      "imageFit": "cover",
       "links": [
         {
           "type": "github",
           "url": "https://github.com/chater-marzougui/Auto-CV",
-          "label": "Repo Link",
-          "icon": "fa-brands fa-github"
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "title": "SupGambit",
+      "categories": [
+        "Robotics",
+        "AI"
+      ],
+      "technologies": "Arduino, PyTorch, ONNX, FastAPI, Flutter",
+      "description": "A robotic arm that plays chess against you, driven by a model that analyses the moves, with real-time coaching in a mobile app.",
+      "image": null,
+      "imageFit": "cover",
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/chater-marzougui/SupGambit",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "title": "Skill Issue Check",
+      "categories": [
+        "Web",
+        "AI"
+      ],
+      "technologies": "HTML, CSS, JavaScript, Python, Gemini API",
+      "description": "A tool that uses gemini to analyze documents (text, pdf), understand them, cuts them into parts and makes Multi-Answer questions so you can test your knowledge, with a hosted interface to show questions, give feedback and track progress.",
+      "image": "assets/images/projects/Skill-Issue.webp",
+      "imageFit": "cover",
+      "links": [
+        {
+          "type": "live",
+          "url": "https://chater-marzougui.github.io/Skill-Issue-Check/",
+          "label": "Live"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/chater-marzougui/Skill-Issue-Check",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "title": "ScreenSolver",
+      "categories": [
+        "AI",
+        "Tools"
+      ],
+      "technologies": "Python, Tkinter, Gemini API",
+      "description": "A Python desktop utility for timed multiple-choice quizzes. It captures your screen every few seconds, sends it to Gemini to find the likely answer, and shows it in a tiny always-on-top, draggable overlay (countdown + answer) with global hotkeys and custom context. Built as a study aid.",
+      "image": "assets/images/projects/ScreenSolver.webp",
+      "imageFit": "cover",
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/chater-marzougui/ScreenSolver",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "title": "Chater CLI Tools",
+      "categories": [
+        "Tools",
+        "AI"
+      ],
+      "technologies": "PowerShell, Gemini API",
+      "description": "A comprehensive suite of 16 powerful PowerShell scripts designed to supercharge your command-line workflow. The collection provides a robust toolkit for developers, automating everything from Git operations and secure secret management to system monitoring, networking tasks, and even direct interaction with Google's Gemini AI. Streamline your daily processes and boost your productivity directly from the terminal.",
+      "image": "assets/images/projects/CLITools.webp",
+      "imageFit": "cover",
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/chater-marzougui/Chater-cli-tools",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "title": "Education Help Gemini",
+      "categories": [
+        "AI",
+        "Web"
+      ],
+      "technologies": "HTML, CSS, JavaScript, Gemini API",
+      "description": "A web application that uses Gemini to help students with their studies, a literal chatbot. It allows users to upload a document, which is then processed by Gemini, users then can you their document page by page and with gemini on the side explaining and answering questions.",
+      "image": "assets/images/projects/education-Help.webp",
+      "imageFit": "cover",
+      "links": [
+        {
+          "type": "live",
+          "url": "https://chater-marzougui.github.io/Education-Help-Gemini/",
+          "label": "Live"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/chater-marzougui/Education-Help-Gemini",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "title": "The Flying Dutchman",
+      "categories": [
+        "Mobile",
+        "AI"
+      ],
+      "technologies": "Flutter, Gemini API",
+      "description": "The Flying Dutchman is a Flutter-based mobile application that uses the Gemini AI API to provide users with instant answers to medical questions, specifically in the domain of human anatomy. Whether you're revising for an exam, teaching a class, or just curious, this app brings intelligent anatomy assistance right to your pocket.",
+      "image": "assets/images/projects/AI-Anatomy.webp",
+      "imageFit": "contain",
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/chater-marzougui/AI-Anatomy",
+          "label": "Code"
         }
       ],
-      "cardBackStyle": "font-size: 16px;"
+      "highlight": "3rd place, AI Anatomy Hackathon"
+    },
+    {
+      "title": "Samsar",
+      "categories": [
+        "Mobile"
+      ],
+      "technologies": "Flutter, Firebase, Nominatim, Overpass Turbo",
+      "description": "A Flutter application tailored for the Tunisian real estate market. It serves as a platform for homeowners and real estate agents to list properties while allowing buyers and renters to browse listings on an interactive map. The app’s flagship features are the many filters available, positioning, and search capabilities. Samsar aims to streamline property transactions and enhance transparency and accessibility.",
+      "image": "assets/images/projects/samsar.webp",
+      "imageFit": "cover",
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/chater-marzougui/Samsar",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "title": "RC Car Controller",
+      "categories": [
+        "Robotics",
+        "Mobile"
+      ],
+      "technologies": "Flutter, Arduino, HTTP",
+      "description": "A Flutter application designed to provide remote control capabilities for RC cars equipped with ESP8266 or ESP32 microcontrollers. It offers intuitive control modes, including a Button Control Mode to Navigate and steer the RC car using on-screen buttons. Gyroscope Control Mode that Utilize the device's gyroscope sensor. With HTTP Communication to ensuring real-time responsiveness and control.",
+      "image": "assets/images/projects/RCCar.webp",
+      "imageFit": "cover",
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/chater-marzougui/Flutter-Car-Control_Http",
+          "label": "Code"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/chater-marzougui/ESP8266-Car-Control-with-http",
+          "label": "Firmware"
+        }
+      ]
+    },
+    {
+      "title": "MoodMuse",
+      "categories": [
+        "Mobile",
+        "AI"
+      ],
+      "technologies": "Flutter, AI",
+      "description": "This Flutter application utilizes the device's camera to capture an image of the user. The image is then processed by an AI model to analyze the user's mood. Based on that mood, the application generates a music playlist to enhance the emotional state. The integration of camera functionality, AI analysis, and music recommendation makes this app an immersive and personalized experience for users.",
+      "image": "assets/images/projects/moodMuse.webp",
+      "imageFit": "cover",
+      "links": [
+        {
+          "type": "github",
+          "url": "https://github.com/chater-marzougui/MoodMuse",
+          "label": "Code"
+        }
+      ]
+    },
+    {
+      "title": "IndabaX 2024 Website",
+      "categories": [
+        "Web"
+      ],
+      "technologies": "HTML, CSS, JavaScript",
+      "description": "A professional website made for the famous event IndabaX Tunisia, that was held on 18 & 19 May 2024, in supcom. It includes all the necessary preparations for hosting a website (MetaTags and Google SEO). made with Html, css and JavaScript.",
+      "image": "assets/images/projects/indabaX-2024.webp",
+      "imageFit": "cover",
+      "links": [
+        {
+          "type": "live",
+          "url": "https://www.indabaxtunisia.com/2024/",
+          "label": "Live"
+        }
+      ]
     }
   ]
 }

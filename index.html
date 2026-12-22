@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="ICT Engineering Student specializing in Web Development, Mobile Development, and AI. Explore my software, robotics projects, and other innovative projects."
+      content="Chater Marzougui, software engineer building AI systems: agents, MCP servers, backends and full-stack products. See my projects, experience and hackathon results."
     />
     <meta
       name="keywords"
-      content="Chater Marzougui, ICT engineering Tunisia, web developer portfolio, html css, javascript, mobile app developer, SUP'COM student, React developer, Node.js developer, AI enthusiast, Gemini API, telecommunications engineering, flutter, application, developer, full stack developer"
+      content="Chater Marzougui, AI systems engineer, software engineer, AI agents, MCP, ICT engineering Tunisia, web developer portfolio, html css, javascript, mobile app developer, SUP'COM student, React developer, Node.js developer, AI enthusiast, Gemini API, telecommunications engineering, flutter, application, developer, full stack developer"
     />
     <meta
       http-equiv="Strict-Transport-Security"
@@ -25,12 +25,12 @@
       property="og:title"
       content="Chater Marzougui's Portfolio | AI x Software Engineer"
     />
-    <meta property="og:image" content="./assets/icons/favicon.png" />
+    <meta property="og:image" content="https://chater-marzougui.github.io/Portfolio/assets/images/forReadme.webp" />
     <meta
       property="og:description"
-      content="✨🌍This is my personal Portfolio, Feel free to get in touch with me anytime, whether for work inquiries or to just say hello! 🌍✨"
+      content="Software engineer building AI systems. Fly through my projects, experience and hackathon results."
     />
-    <meta property="og:url" content="http://chater-marzougui.github.io/Portfolio/" />
+    <meta property="og:url" content="https://chater-marzougui.github.io/Portfolio/" />
 
     <link rel="icon" href="./assets/icons/favicon.ico" type="image/x-icon" />
     <link
@@ -81,11 +81,11 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Chater Marzougui",
-        "jobTitle": "ICT Engineering Student",
-        "description": "Web Developer, Mobile Developer, and AI Enthusiast",
+        "jobTitle": "Software Engineer, AI Systems",
+        "description": "Telecommunications and ICT engineer building AI systems as production software",
         "url": "http://chater-marzougui.github.io/Portfolio",
         "sameAs": [
-          "https://www.linkedin.com/in/chater-marzougui-342125299/",
+          "https://www.linkedin.com/in/chater-marzougui/",
           "https://github.com/chater-marzougui",
           "https://www.facebook.com/profile.php?id=100011887802388",
           "https://www.instagram.com/chater.mrezgui/"
@@ -95,10 +95,11 @@
           "name": "Higher School of Communications of Tunis (SUP'COM)"
         },
         "knowsAbout": [
+          "AI Systems",
+          "LLM Agents",
+          "Backend Development",
           "Web Development",
           "Mobile Development",
-          "ICT Engineering",
-          "AI",
           "Robotics",
           "Software Development"
         ],
@@ -133,318 +134,168 @@
   </head>
   <body>
     <a class="skip-link" href="#home">Skip to content</a>
-    <div id="toast-container"></div>
+    <canvas id="space" aria-hidden="true"></canvas>
+    <div id="toast-container" role="status"></div>
     <div id="loading-screen">
       <div class="spinner">
-        <img
-          class="spinner-outer"
-          fetchpriority="high"
-          src="./assets/images/meteors/loadingmeteor1.png"
-          alt="meteor"
-        />
-        <img
-          class="spinner-inner"
-          fetchpriority="high"
-          src="./assets/images/meteors/loadingmeteor2.png"
-          alt="meteor"
-        />
+        <img class="spinner-outer" fetchpriority="high" src="./assets/images/meteors/loadingmeteor1.png" alt="" />
+        <img class="spinner-inner" fetchpriority="high" src="./assets/images/meteors/loadingmeteor2.png" alt="" />
       </div>
+      <p id="welcome-message">Welcome to my portfolio</p>
     </div>
-    <div id="welcome-screen">
-      <p id="welcome-message">&nbsp;</p>
-    </div>
-    <section id="navbar" class="navbar">
-      <div class="Bar"></div>
-      <a href="#" class="nameOnNav">Chater Marzougui</a>
+    <nav id="navbar" class="navbar" aria-label="Main">
+      <a href="#home" class="nameOnNav">Chater Marzougui</a>
       <ul class="barItems">
-        <li><a href="#home">Home</a></li>
+        <li class="nav-home"><a href="#home">Home</a></li>
         <li><a href="#about-me">About</a></li>
-        <li><a href="#resume">Resume</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#resume">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <a href="./assets/CV_Chater_Marzougui.pdf" download class="btn nav-btn"
-        >Check my CV</a
-      >
-      <div class="scroll-progress">
-        <div class="scroll-progress-bar"></div>
-      </div>
-    </section>
+      <a href="./assets/CV_Chater_Marzougui.pdf" download class="btn nav-btn">Check my CV</a>
+      <div class="scroll-progress"><div class="scroll-progress-bar"></div></div>
+    </nav>
 
+    <main>
     <section id="home" class="home">
       <div class="home-front">
         <div class="basicInfo">
-          <div class="first-line">
-            <h2>Hi There!</h2>
-            <div class="handemojie">👋🏻</div>
-          </div>
-          <div class="secondline">
-            <h1>I'm <span>Chater Marzougui</span></h1>
-          </div>
-          <div class="third-line">
-            <h2>I'm a<span class="my-jobs"></span></h2>
+          <div class="first-line"><h2>Hi There!</h2><div class="handemojie" aria-hidden="true">👋🏻</div></div>
+          <h1>I'm Chater Marzougui</h1>
+          <div class="third-line"><h2>I'm a<span class="my-jobs"></span></h2></div>
+          <p class="tagline">I build AI systems as production software: agents, MCP servers, and the backends that keep them reliable.</p>
+          <div class="cta">
+            <a class="btn" href="#projects"><i class="fa-solid fa-meteor"></i> Explore my projects</a>
+            <a class="btn ghost" href="#contact">Get in touch</a>
           </div>
           <div class="social-icons" id="social-icons"></div>
         </div>
-        <button>
-          <img src="./assets/images/pdp.webp" alt="Chater" class="profile-pic" />
-        </button>
+        <div class="hero-visual">
+          <div id="planet-stage" class="drag" aria-hidden="true"></div>
+          <div class="portrait"><img src="./assets/images/pdp.webp" alt="Chater Marzougui" class="profile-pic" width="300" height="300" /></div>
+        </div>
       </div>
-      <div class="starry-sky"></div>
-      <div id="asteroid-container"></div>
+      <p class="hint" aria-hidden="true"><span>Drag the planet</span><span>Click a meteor to blow it up</span></p>
     </section>
 
     <section id="about-me" class="about-me">
       <h2 class="section-title">About Me</h2>
       <div class="content">
-        <div class="intro">
-          <h3>
-            I'm an ICT engineering student with a passion for developing
-            innovative solutions and exploring new technologies. My current
-            interests include AI and Software Development, with a focus on both
-            web and mobile platforms.
-            <br />
-            <p>
-              For collaboration opportunities, please
-              <a href="#contact" class="internal-link">get in touch</a>.
-            </p>
-          </h3>
-          <br /><br />
-          <h2>Github Contributions</h2>
-          <div id="contribution-graph"></div>
-          <table id="contribution-table" aria-hidden="true"></table>
-          <div id="legend" class="legend">
-            <span class="legend-item contrib-color-0">0</span>
-            <span class="legend-item contrib-color-1">1+ </span>
-            <span class="legend-item contrib-color-2">3+</span>
-            <span class="legend-item contrib-color-3">5+</span>
-            <span class="legend-item contrib-color-4">7+</span>
-          </div>
-          <div class="section-links sr-only">
-            <p>
-              Check out my
-              <a href="#resume" class="internal-link">technical skills</a> or
-              <a href="#projects" class="internal-link">see what I've built</a>.
-            </p>
-          </div>
+        <div class="intro panel">
+          <p class="lead">I'm a telecommunications and ICT engineer (Sup'Com, 2026) who likes taking AI all the way to production, from model integration to APIs, data and deployment.</p>
+          <p>I built and run <strong>Blumuna</strong>, an agent-native presentation platform with its own MCP server. I spent my final-year internship in Canada on multi-agent systems and benchmarking, and I've done backend work that cut latency by 70%. I'm comfortable across Go, TypeScript and Python.</p>
+          <ul class="stats">
+            <li><b>3</b><span>engineering internships</span></li>
+            <li><b>12</b><span>hackathons finished in the top 3</span></li>
+            <li><b>20+</b><span>times a hackathon finalist</span></li>
+            <li><b id="stat-contrib">50+</b><span id="stat-contrib-label">public repositories</span></li>
+          </ul>
+          <h3 class="mini">GitHub activity</h3>
+          <div class="contrib-wrap"><table id="contribution-table" aria-hidden="true"></table></div>
+          <div id="legend" class="legend" aria-hidden="true">Less
+            <span class="legend-item contrib-color-0"></span><span class="legend-item contrib-color-1"></span><span class="legend-item contrib-color-2"></span><span class="legend-item contrib-color-3"></span><span class="legend-item contrib-color-4"></span>
+          More</div>
         </div>
         <div class="education" id="education">
-          <h2 class="header">Education</h2>
-          <div class="education-timeline">
-            <div class="education-item">
-              <div class="education-icon">
-                <img src="./assets/images/supcom.webp" alt="SUP'COM" />
-              </div>
-              <div class="education-content">
-                <div class="education-period">2023 - Present</div>
-                <h3>Telecommunications Engineering</h3>
-                <h4>Higher School of Communications of Tunis (SUP'COM)</h4>
-                <p>The main training school for telecommunications engineers in Tunisia</p>
-                <a
-                  href="https://www.supcom.tn/"
-                  target="_blank"
-                  class="btn education-btn"
-                  aria-label="Read more about Higher School of Communications of Tunis (SUP'COM)"
-                  >Learn More</a
-                >
-              </div>
-            </div>
-            <div class="education-item">
-              <div class="education-icon">
-                <img src="./assets/images/fsm.webp" alt="FSM" />
-              </div>
-              <div class="education-content">
-                <div class="education-period">2021 - 2023</div>
-                <h3>Physics-Chemistry Pre-Engineering</h3>
-                <h4>Faculty of Science of Monastir (FSM)</h4>
-                <p>Founded in 1977, this institution aimed to decentralize higher education and research in Tunisia</p>
-                <a
-                  href="https://fsm.rnu.tn/"
-                  target="_blank"
-                  class="btn education-btn"
-                  aria-label="Read more about Faculty of Science of Monastir (FSM)"
-                  >Learn More</a
-                >
-              </div>
-            </div>
+          <h3 class="mini">Education</h3>
+          <div class="education-item panel">
+            <img src="./assets/images/supcom.webp" alt="" loading="lazy" />
+            <div><div class="when">2023 - 2026</div><h3>National Engineering Degree, Telecommunications &amp; ICT</h3><h4><a href="https://www.supcom.tn/" target="_blank" rel="noopener">Sup'Com, Tunis</a></h4><p>Focus on AI, embedded systems, software engineering and networks.</p></div>
+          </div>
+          <div class="education-item panel">
+            <img src="./assets/images/fsm.webp" alt="" loading="lazy" />
+            <div><div class="when">2021 - 2023</div><h3>Preparatory Classes, Physics-Chemistry</h3><h4><a href="https://fsm.rnu.tn/" target="_blank" rel="noopener">Faculty of Science, Monastir</a></h4><p>Ranked 48th of 1,100 in the nationwide engineering entrance exam.</p></div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="experience" class="experience">
+      <h2 class="section-title">Experience</h2>
+      <ol class="jobs">
+        <li class="panel job-item"><div class="when">May - Aug 2026</div><h3>Research Intern, AI Systems</h3><h4>Mitacs Globalink, Athabasca University<small>Canada · Final-year project</small></h4><ul><li>Built a multi-agent LLM system on top of a web game, after reverse-engineering its WebSocket protocol.</li><li>Designed CPU-only benchmarks for language models (BioASQ) and speech models (LibriSpeech).</li><li>Built deployment tooling that made deployments 2.35 times faster.</li></ul></li>
+        <li class="panel job-item"><div class="when">Jul - Aug 2025</div><h3>Software Engineer Intern</h3><h4>Lanci LLC<small>Logistics platform</small></h4><ul><li>Architected a logistics platform with role-based access and a validated backend.</li><li>Built a workflow engine with a visual editor, so admins can design order processes themselves.</li></ul></li>
+        <li class="panel job-item"><div class="when">Jul - Aug 2024</div><h3>Software Engineer Intern, Backend</h3><h4>Converty<small>Systems optimisation</small></h4><ul><li>Cut analytics latency by 70% with Redis caching.</li><li>Moved data fetching to a microservice (20% less backend load) and trimmed 30% of MongoDB data transfer.</li></ul></li>
+      </ol>
+
+      <h2 class="section-title" id="awards">Hackathons</h2>
+      <p class="section-sub">12 top-3 finishes and 20+ finals so far. Here are a few of them.</p>
+      <ul class="awards">
+        <li class="panel award gold"><div class="rank">1st</div><div><h3>Sofrecom AI Agent Hackathon</h3><p>A multi-agent assistant that works across Gmail, Calendar and To-Do, built in 24 hours.</p></div></li>
+        <li class="panel award silver"><div class="rank">2nd</div><div><h3>Orange AI Hackathon</h3><p>A chatbot and mobile app that find and describe the places nearest to you.</p></div></li>
+        <li class="panel award bronze"><div class="rank">3rd</div><div><h3>AI Anatomy Hackathon</h3><p>A fine-tuned biomedical language model and a voice assistant app for medical procedures.</p></div></li>
+        <li class="panel award bronze"><div class="rank">3rd</div><div><h3>GO Data Science 4.0, Zindi</h3><p>A mental health text classifier built with NLP.</p></div></li>
+        <li class="panel award plain"><div class="rank">6th</div><div><h3>ODC Champions 2026</h3><p>6th in Tunisia and 32nd in all of Africa, in a bot programming contest.</p></div></li>
+        <li class="panel award plain"><div class="rank">Top 5</div><div><h3>Hrayer</h3><p>A platform linking rural women farmers with investors.</p></div></li>
+      </ul>
+      <div class="organised panel">
+        <h3 class="mini">On the organising side</h3>
+        <ul>
+          <li><span class="role">Technical Manager</span><h3>Orange AI Hackathon 2026</h3><p>Ran the technical side of the event.</p></li>
+          <li><span class="role">Organizer</span><h3>MLS-GOAT Hackathon 2026</h3><p>Built the platform that scored participants' models live on GPUs.</p></li>
+          <li><span class="role">Technical Manager</span><h3>IndabaX Tunisia 2024</h3><p>Built and ran the website and registration for 400+ attendees.</p></li>
+          <li><span class="role">Former President</span><h3>IEEE RAS chapter, Sup'Com</h3><p>Led robotics workshops, competitions and partnerships.</p></li>
+        </ul>
       </div>
     </section>
 
     <section id="resume" class="resume">
+      <h2 class="section-title">Skills</h2>
       <div class="resume-container">
+        <div id="skills-globe" class="drag" aria-hidden="true"></div>
         <div class="skills-container"></div>
-        <div class="card-container">
-          <div class="resume-card">
-            <img
-              class="icon"
-              src="./assets/images/svgs/resume.svg"
-              alt="Resume Icon"
-            />
-            <a
-              href="./assets/CV_Chater_Marzougui.pdf"
-              download
-              class="btn resume-btn"
-              ><i class="fa-solid fa-download"></i>
-              <h3>Download my CV</h3></a
-            >
-          </div>
-        </div>
       </div>
     </section>
 
     <section id="projects" class="projects">
-      <h2 class="section-title">My Projects</h2>
+      <h2 class="section-title">Projects</h2>
+      <p class="section-sub only-3d">Six I'm most proud of, in orbit. Drag to look around, click a planet to land.</p>
+      <div id="system-stage" class="drag"></div>
+      <div class="chips" id="featured-chips" aria-label="Featured projects"></div>
+      <h3 class="mini" id="all-projects">All projects</h3>
+      <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
       <div class="projects-list" id="projects-list"></div>
+      <button class="btn ghost" id="show-all" type="button" hidden>Show all projects</button>
     </section>
 
     <section id="contact" class="contact">
       <h2 class="section-title">Contact Me</h2>
-      <p>
-        I'm always open to new opportunities and conversations. Feel free to
-        reach out with any questions, comments, or inquiries.
-      </p>
+      <p class="section-sub">I'm open to new opportunities and conversations. Tell me what you're working on.</p>
       <div class="contact-content">
-        <form
-          class="contact-form"
-          ;
-          onsubmit="sendEmail() ; this.reset() ; return false ; "
-        >
-          <div class="form-group">
-            <label for="name">Name:</label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              autocomplete="name"
-              required
-            />
-          </div>
-          <div class="form-group" id="email">
-            <label for="emailInput">Email:</label>
-            <input
-              type="email"
-              id="emailInput"
-              name="email"
-              autocomplete="email"
-              required
-            />
-          </div>
-          <div class="form-group" id="subject">
-            <label for="subjectvalue">Subject:</label>
-            <input type="text" id="subjectvalue" name="subjectvalue" required />
-          </div>
-          <div class="form-group">
-            <label for="message">Message:</label>
-            <textarea id="message" name="message" required></textarea>
-          </div>
-          <button type="submit" class="btn contact-btn">
-            <h3>
-              <i class="fa-solid fa-paper-plane"></i>&nbsp;&nbsp; Send Message
-            </h3>
-          </button>
+        <form class="contact-form panel" id="contact-form">
+          <div class="form-group"><label for="name">Name</label><input type="text" id="name" name="name" autocomplete="name" required /></div>
+          <div class="form-group"><label for="subjectvalue">Subject</label><input type="text" id="subjectvalue" name="subject" required /></div>
+          <div class="form-group"><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>
+          <button type="submit" class="btn contact-btn"><i class="fa-solid fa-paper-plane"></i> Write the email</button>
+          <small>Opens your email app with the message ready to send.</small>
         </form>
-        <div class="direct-contact-container">
-          <ul class="contact-list">
-            <li class="list-item">
-              <i class="fa-solid fa-location-dot fa-2x"
-                ><span class="contact-text place" id="address"
-                  >El Ghazela, Ariana</span
-                ></i
-              >
-            </li>
-            <li class="list-item">
-              <i class="fa-solid fa-phone fa-2x"
-                ><span class="contact-text phone"
-                  ><a href="tel:+216 28 356 927" title="Give me a call"
-                    >+216 28 356 927</a
-                  ></span
-                ></i
-              >
-            </li>
-            <li class="list-item">
-              <i class="fa-regular fa-envelope fa-2x"
-                ><span class="contact-text gmail"
-                  ><a
-                    class="email-text"
-                    href="mailto:chater.mrezgui2002@gmail.com"
-                    title="Send me an email"
-                    >chater.mrezgui2002@gmail.com</a
-                  ></span
-                ></i
-              >
-            </li>
-          </ul>
-          <hr />
-          <div class="copyright">&copy; ALL RIGHTS RESERVED</div>
-        </div>
+        <ul class="contact-list">
+          <li><i class="fa-regular fa-envelope"></i><a class="email-text" href="mailto:chater.mrezgui2002@gmail.com">chater.mrezgui2002@gmail.com</a><button type="button" class="copy" data-copy="chater.mrezgui2002@gmail.com" aria-label="Copy email address"><i class="fa-regular fa-copy"></i></button></li>
+          <li><i class="fa-solid fa-phone"></i><a href="tel:+21628356927">+216 28 356 927</a></li>
+          <li><i class="fa-solid fa-location-dot"></i><span>El Ghazela, Ariana, Tunisia</span></li>
+          <li><i class="fa-solid fa-file-arrow-down"></i><a href="./assets/CV_Chater_Marzougui.pdf" download>Download my CV</a></li>
+        </ul>
       </div>
     </section>
+    </main>
+
     <footer id="footer" class="footer">
-      <div class="whiteline"></div>
-      <div class="container">
-        <div class="footer-info">
-          <div class="social-icons" id="social-icons-footer"></div>
-          <small
-            >Copyright © Chater Marzougui <span id="year"></span>
-            <script>
-              document.getElementById("year").textContent = new Date().getFullYear();
-            </script>
-          </small>
-        </div>
-        <div class="live-apps-container">
-          <h4>Live Applications</h4>
-          <div class="live-apps">
-            <a
-              href="https://www.indabaxtunisia.com/2024/"
-              target="_blank"
-              title="IndabaX Tunisia 2024"
-            >
-              <i class="fa-solid fa-globe"></i>
-              IndabaX 2024
-            </a>
-            <a
-              href="https://chater-marzougui.github.io/Skill-Issue-Check/"
-              target="_blank"
-              title="Skill Issue Check"
-            >
-              <i class="fa-solid fa-globe"></i>
-              Skill Issue Check
-            </a>
-            <a
-              href="https://chater-marzougui.github.io/Education-Help-Gemini/"
-              target="_blank"
-              title="Education Help Gemini"
-            >
-              <i class="fa-solid fa-globe"></i>
-              Education Help Gemini
-            </a>
-            <a
-              href="https://chater-marzougui.github.io/ClusterRoute/"
-              target="_blank"
-              title="ClusterRoute"
-            >
-              <i class="fa-solid fa-globe"></i>
-              ClusterRoute
-            </a>
-            <a
-              href="https://chater-marzougui.github.io/serial-data-collector/"
-              target="_blank"
-              title="Serial Data Collector"
-            >
-              <i class="fa-solid fa-globe"></i>
-              Serial Data Collector
-            </a>
-          </div>
-        </div>
-      </div>
-      <div class="whiteline"></div>
+      <div class="social-icons" id="social-icons-footer"></div>
+      <div class="live-apps" id="live-apps"></div>
+      <small>Copyright © Chater Marzougui <span id="year"></span></small>
     </footer>
-    <script src="https://smtpjs.com/v3/smtp.js"></script>
+
+    <div class="hud only-3d">
+      <span id="meteor-score" hidden><i class="fa-solid fa-meteor"></i> <b>0</b> <span class="sr-only">meteors destroyed</span></span>
+      <button id="motion-toggle" type="button" title="Pause or play the motion" aria-pressed="false"><i class="fa-solid fa-pause"></i> <span class="sr-only">Pause motion</span></button>
+    </div>
+
+    <dialog id="project-dialog" aria-labelledby="dlg-title"></dialog>
+
+    <script type="module" src="./assets/dist/scene.min.js"></script>
     <script src="./assets/js/bundle.min.js"></script>
-                                        <!-- <script src="./assets/js/home.js"></script> -->
-    <!-- <script src="./assets/js/meteor.js"></script> -->
+    <!-- <script src="./assets/js/home.js"></script> -->
     <!-- <script src="./assets/js/populate.js"></script> -->
     <!-- <script src="./assets/js/mail.js"></script> -->
 </body>

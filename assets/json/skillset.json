@@ -161,5 +161,70 @@
       "iconAlt": "MatLab Icon",
       "style": "width: 32px"
     }
+  ],
+  "groups": [
+    {
+      "name": "AI",
+      "items": [
+        "LLM agents",
+        "MCP",
+        "Tool calling",
+        "RAG",
+        "LangChain",
+        "PyTorch",
+        "Hugging Face",
+        "YOLO / OpenCV",
+        "ONNX",
+        "Model benchmarking"
+      ]
+    },
+    {
+      "name": "Software",
+      "items": [
+        "Python",
+        "TypeScript",
+        "Go",
+        "PHP",
+        "C / C++",
+        "Dart",
+        "React",
+        "Node.js",
+        "FastAPI",
+        "Next.js",
+        "Flutter"
+      ]
+    },
+    {
+      "name": "Data & infrastructure",
+      "items": [
+        "PostgreSQL",
+        "MongoDB",
+        "Redis",
+        "Docker",
+        "AWS",
+        "Google Cloud",
+        "GitHub Actions",
+        "Linux"
+      ]
+    },
+    {
+      "name": "Embedded",
+      "items": [
+        "STM32",
+        "ESP32 / ESP8266",
+        "Arduino",
+        "MQTT",
+        "Serial / UART",
+        "MATLAB / Simulink"
+      ]
+    },
+    {
+      "name": "Languages",
+      "items": [
+        "Arabic (native)",
+        "English (C1, TOEIC 945/990)",
+        "French (intermediate)"
+      ]
+    }
   ]
 }

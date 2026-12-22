@@ -2,7 +2,7 @@
   "socials": [
     {
       "platform": "LinkedIn",
-      "url": "https://www.linkedin.com/in/chater-marzougui-342125299/",
+      "url": "https://www.linkedin.com/in/chater-marzougui/",
       "faIcon": "fa-brands fa-linkedin"
     },
     {
@@ -19,11 +19,6 @@
       "platform": "GitHub",
       "url": "https://github.com/chater-marzougui",
       "faIcon": "fa-brands fa-github"
-    },
-    {
-      "platform": "Upwork",
-      "url": "https://www.upwork.com/freelancers/~01af6a0d15d2486011",
-      "faIcon": "fa-brands fa-square-upwork"
     }
   ]
 }

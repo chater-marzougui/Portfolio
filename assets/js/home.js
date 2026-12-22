@@ -1,36 +1,21 @@
 // Priority: 1.0
-const loadingScreen = document.getElementById("loading-screen");
-const welcomeScreen = document.getElementById("welcome-screen");
-welcomeScreen.style.display = "none";
-document.addEventListener("DOMContentLoaded", () => {
-  setTimeout(() => {
-    loadingScreen.style.display = "none";
-    showWelcomeMessage();
-  }, 1000);
-});
-
-function showWelcomeMessage() {
-  const welcomeMessage = document.getElementById("welcome-message");
-  welcomeScreen.style.display = "flex";
-  let charIndex = 0;
-  const welcomeMess = "Welcome to My Portfolio   ";
-  function wType() {
-    const displayedText = welcomeMess.substring(0, charIndex++);
-
-    welcomeMessage.textContent = displayedText;
-    if (charIndex === welcomeMess.length) {
-      setTimeout(() => {
-        welcomeMessage.style.display = "none";
-        welcomeScreen.style.display = "none";
-        document.body.style.overflow = "auto";
-        return;
-      }, 700);
-    }
-    setTimeout(wType, 60);
-  }
-
-  wType();
-}
+// The loader leaves once the 3D scene has drawn its first frame, or after 12 seconds at most.
+(() => {
+  const screen = document.getElementById("loading-screen");
+  const born = performance.now();
+  let done = false;
+  const leave = () => {
+    if (done) return;
+    done = true;
+    setTimeout(() => {
+      screen.classList.add("leaving");
+      setTimeout(() => screen.remove(), 700);
+    }, Math.max(0, 900 - (performance.now() - born)));
+  };
+  addEventListener("space:ready", leave);
+  setTimeout(leave, 12000);
+})();
+document.getElementById("year").textContent = new Date().getFullYear();
 
 document.addEventListener("DOMContentLoaded", () => {
   let jobIndex = 0;
@@ -49,12 +34,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function type() {
-    const isMobile = window.innerWidth <= 768;
     const jobs = [
-      " Web Developer ",
+      " AI Systems Engineer ",
+      " Software Engineer ",
+      " Full-Stack Developer ",
       " Mobile Developer ",
-      isMobile ? " ICT Engineering<br>Student " : " ICT Engineering Student ",
-      " AI Enthusiast ",
     ];
     const currentJob = jobs[jobIndex];
     const article = startsWithVowel(currentJob) ? "n " : " ";

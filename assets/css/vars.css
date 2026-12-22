@@ -17,10 +17,13 @@
   --text-shadow-color: rgba(9, 53, 255, 0.5);
   --secondary-text-shadow-color: rgba(9, 53, 255, 0.3);
   --sec-shadow-color: rgba(151, 29, 151, 0.5);
-  --contrib-color-0: #f6e8f6;
-  --contrib-color-1: #e4bfe3;
-  --contrib-color-2: #cd8ccd;
-  --contrib-color-3: #b659b6;
-  --contrib-color-4: #971d97;
-  --contrib-color-5: #5c0f5c;
+  --contrib-color-0: rgba(255, 255, 255, 0.07);
+  --contrib-color-1: #47245f;
+  --contrib-color-2: #7d2b91;
+  --contrib-color-3: #b843bf;
+  --contrib-color-4: #f08bf0;
+  --panel: rgba(13, 17, 40, 0.8);
+  --font-display: "Orbitron", "Lucida Console", monospace;
+  --font-head: "Rajdhani", "Impact", sans-serif;
+  --font-body: "Inter", "Segoe UI", "Roboto", sans-serif;
 }

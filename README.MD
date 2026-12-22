@@ -50,10 +50,10 @@
 ## About The Project
 This **Portfolio** is a comprehensive personal website designed to showcase my journey as an ICT engineering student with a passion for developing innovative solutions and exploring cutting-edge technologies. The platform serves as a digital showcase of my expertise in **Robotics** and **Software Development**, with a particular focus on web and mobile platforms.
 
-The portfolio features an interactive and visually appealing design, including a stunning starry sky effect, smooth animations, and a responsive layout that works seamlessly across all devices. It's built from scratch using modern web technologies and showcases over 10 major projects spanning various domains including AI applications, mobile development, embedded systems, and web development.
+The page is a small 3D universe built with three.js: a planet you can spin, meteors you can blow up, a globe of skills and the featured projects in orbit around a star. Motion can be paused, phones get a lighter scene, and without WebGL it is still a normal, readable page. It's built from scratch using modern web technologies and showcases over 10 major projects spanning various domains including AI applications, mobile development, embedded systems, and web development.
 
 ## Technologies Used
-- **Frontend:** HTML5, CSS3, JavaScript (ES6+)
+- **Frontend:** HTML5, CSS3, JavaScript (ES6+), three.js with custom GLSL shaders (source in `assets/three/`, bundled with esbuild by `npm run build`)
 - **Styling:** Custom CSS with advanced animations and responsive design
 - **Data Management:** JSON-based project and skills data structure
 - **APIs:** GitHub API for contribution graphs, Gemini AI API integration (in featured projects)

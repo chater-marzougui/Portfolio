@@ -1,303 +1,166 @@
 // Priority: 0.8
-// Function to populate skills
-async function populateSkills(jsonFilePath = "./assets/json/skillset.json") {
-  const response = await fetch(jsonFilePath);
-  if (!response.ok) {
-    throw new Error(`HTTP error! status: ${response.status}`);
-  }
-
-  const skillsData = await response.json();
-  const skillsContainer = document.querySelector(".skills-container");
-
-  if (!skillsContainer) {
-    return;
-  }
-
-  // Clear existing content
-  skillsContainer.innerHTML = "";
-
-  // Create Professional Skillset section
-  const skillsetTitle = document.createElement("h2");
-  skillsetTitle.textContent = "Professional Skillset";
-  skillsContainer.appendChild(skillsetTitle);
-
-  const skillsetList = document.createElement("ul");
-  skillsData.professionalSkillset.forEach((skill) => {
-    const listItem = document.createElement("li");
-
-    // Create icon element
-    let iconElement;
-    if (skill.iconType === "fontawesome") {
-      iconElement = document.createElement("i");
-      iconElement.className = skill.iconClass;
-      iconElement.style.fontFamily = '"Font Awesome 6 Brands"';
-      iconElement.style.fontWeight = "200";
-    } else {
-      iconElement = document.createElement("img");
-      iconElement.className = "icon";
-      iconElement.src = skill.iconSrc;
-      iconElement.alt = skill.iconAlt;
-      if (skill.style) {
-        iconElement.setAttribute("style", skill.style);
-      }
-    }
-
-    // Create skill name element
-    const nameElement = document.createElement("h3");
-    nameElement.className = "back";
-    nameElement.textContent = skill.name;
-
-    listItem.appendChild(iconElement);
-    listItem.appendChild(nameElement);
-    skillsetList.appendChild(listItem);
+const getJson = (name) =>
+  fetch(`./assets/json/${name}.json`).then((r) => {
+    if (!r.ok) throw new Error(`HTTP error! status: ${r.status}`);
+    return r.json();
   });
-  skillsContainer.appendChild(skillsetList);
 
-  // Create Tools section
-  const toolsTitle = document.createElement("h2");
-  toolsTitle.textContent = "Tools";
-  skillsContainer.appendChild(toolsTitle);
+/** el("a.btn", {href}, child, ...) */
+function el(tag, props = {}, ...children) {
+  const [name, ...classes] = tag.split(".");
+  const node = Object.assign(document.createElement(name), props);
+  if (classes.length) node.className = classes.join(" ");
+  node.append(...children.filter((c) => c !== null && c !== undefined));
+  return node;
+}
 
-  const toolsList = document.createElement("ul");
-  skillsData.tools.forEach((tool) => {
-    const listItem = document.createElement("li");
+const linkIcon = { github: "fa-brands fa-github", live: "fa-solid fa-arrow-up-right-from-square" };
+function projectLinks(project, btn = "") {
+  return project.links.map((l) =>
+    el(`a.link${btn}`, { href: l.url, target: "_blank", rel: "noopener", ariaLabel: `${project.title}: ${l.label}` }, el("i." + linkIcon[l.type].replace(" ", ".")), " " + l.label)
+  );
+}
 
-    // Create icon element
-    let iconElement;
-    if (tool.iconType === "fontawesome") {
-      iconElement = document.createElement("i");
-      iconElement.className = tool.iconClass;
-    } else {
-      iconElement = document.createElement("img");
-      iconElement.className = "icon";
-      iconElement.src = tool.iconSrc;
-      iconElement.alt = tool.iconAlt;
-      if (tool.style) {
-        iconElement.setAttribute("style", tool.style);
-      }
-    }
-
-    // Create tool name element
-    const nameElement = document.createElement("h3");
-    nameElement.className = "back";
-    nameElement.textContent = tool.name;
-
-    listItem.appendChild(iconElement);
-    listItem.appendChild(nameElement);
-    toolsList.appendChild(listItem);
-  });
-  skillsContainer.appendChild(toolsList);
+function projectCover(project) {
+  if (project.image) {
+    const img = el("img", { src: project.image, alt: "", loading: "lazy", decoding: "async" });
+    img.style.objectFit = project.imageFit;
+    return el("div.shot", {}, img);
+  }
+  return el("div.shot.no-image", {}, el("span", {}, project.title));
 }
 
 function createProjectCard(project) {
-  // Create card container
-  const card = document.createElement("div");
-  card.className = "card";
-  card.tabIndex = 0; // keyboard users flip the card via :focus-within
-
-  // Create cover container
-  const cover = document.createElement("div");
-  cover.className = "cover";
-
-  // Create title
-  const title = document.createElement("p");
-  title.textContent = project.title;
-  title.className = "title";
-  if (project.titleStyle) {
-    title.style.cssText = project.titleStyle;
+  const open = el("button.open", { type: "button" }, project.title);
+  open.addEventListener("click", () => openProject(project));
+  const card = el(
+    "article.card",
+    {},
+    projectCover(project),
+    el("h4", {}, open),
+    project.highlight ? el("p.highlight", {}, project.highlight) : null,
+    el("p.desc", {}, project.description),
+    el("p.tech", {}, project.technologies),
+    el("div.links", {}, ...projectLinks(project))
+  );
+  if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.setProperty("--rx", `${(0.5 - y) * 7}deg`);
+      card.style.setProperty("--ry", `${(x - 0.5) * 9}deg`);
+      card.style.setProperty("--mx", `${x * 100}%`);
+      card.style.setProperty("--my", `${y * 100}%`);
+    });
+    card.addEventListener("pointerleave", () => ["--rx", "--ry"].forEach((v) => card.style.removeProperty(v)));
   }
-
-  // Create technologies span
-  const technologies = document.createElement("span");
-  technologies.className = "job";
-  technologies.textContent = project.technologies;
-
-  // Create card back
-  const cardBack = document.createElement("div");
-  cardBack.className = "card-back";
-
-  // Create "More Details" heading
-  const detailsHeading = document.createElement("h2");
-  detailsHeading.textContent = "More Details:";
-
-  // Create description paragraph
-  const description = document.createElement("p");
-  description.className = "spbiography";
-  description.textContent = project.description;
-
-  // Create links container
-  const linksContainer = document.createElement("div");
-  linksContainer.className = "project-links";
-  if (project.linksStyle) {
-    linksContainer.style.cssText = project.linksStyle;
-  } else {
-    linksContainer.style.cssText = "height: 50px;";
-  }
-  if (project.cardBackStyle) {
-    cardBack.style.cssText = project.cardBackStyle;
-  }
-
-  // Create links
-  project.links.forEach((link) => {
-    const linkElement = document.createElement("a");
-    linkElement.href = link.url;
-    linkElement.target = "_blank";
-
-    const icon = document.createElement("i");
-    icon.className = link.icon;
-
-    const label = document.createElement("h3");
-    label.textContent = link.label;
-
-    linkElement.appendChild(icon);
-    linkElement.appendChild(label);
-    linksContainer.appendChild(linkElement);
-  });
-
-  // Assemble the card structure
-  cardBack.appendChild(detailsHeading);
-  cardBack.appendChild(description);
-  cardBack.appendChild(linksContainer);
-
-  cover.appendChild(title);
-  cover.appendChild(technologies);
-  cover.appendChild(cardBack);
-
-  card.appendChild(cover);
-
   return card;
 }
 
-async function loadProjects(jsonFilePath = "./assets/json/projects.json") {
+const dialog = document.getElementById("project-dialog");
+function openProject(project) {
+  const close = el("button.close", { type: "button", ariaLabel: "Close" }, el("i.fa-solid.fa-xmark"));
+  close.addEventListener("click", () => dialog.close());
+  const tint = project.planet ? project.planet.colors[1] : "#4367ff";
+  dialog.style.setProperty("--tint", tint);
+  dialog.replaceChildren(
+    close,
+    projectCover(project),
+    el(
+      "div.dlg-body",
+      {},
+      el("h3", { id: "dlg-title" }, project.title),
+      project.highlight ? el("p.highlight", {}, project.highlight) : null,
+      el("p", {}, project.description),
+      el("p.tech", {}, project.technologies),
+      el("div.links", {}, ...projectLinks(project, ".btn"))
+    )
+  );
+  if (!dialog.open) dialog.showModal();
+}
+dialog.addEventListener("click", (e) => e.target === dialog && dialog.close());
+
+async function loadProjects() {
+  const list = document.getElementById("projects-list");
+  let projects;
   try {
-    // Fetch the JSON data
-    const response = await fetch(jsonFilePath);
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
-
-    const data = await response.json();
-
-    // Get the projects container
-    const projectsList = document.getElementById("projects-list");
-    if (!projectsList) {
-      return;
-    }
-
-    // Clear existing content
-    projectsList.innerHTML = "";
-
-    // Create and append project cards
-    data.projects.forEach((project) => {
-      const projectCard = createProjectCard(project);
-      projectsList.appendChild(projectCard);
-    });
-  } catch (error) {
-    const projectsList = document.getElementById("projects-list");
-    if (projectsList) {
-      projectsList.innerHTML = `
-                <div class="error-message">
-                    <p>Failed to load projects.</p>
-                </div>
-            `;
-    }
+    projects = (await getJson("projects")).projects;
+  } catch {
+    list.append(el("p", {}, "The projects couldn't be loaded. You can see them on my GitHub."));
+    return;
   }
+  addEventListener("project:open", (e) => openProject(projects.find((p) => p.title === e.detail)));
+
+  projects.filter((p) => p.featured).forEach((p) => {
+    const chip = el("button", { type: "button" }, p.title);
+    chip.style.setProperty("--tint", p.planet.colors[1]);
+    chip.addEventListener("click", () => openProject(p));
+    document.getElementById("featured-chips").append(chip);
+  });
+
+  const FIRST = 9;
+  const more = document.getElementById("show-all");
+  const cards = projects.map((p) => ({ p, card: createProjectCard(p) }));
+  list.append(...cards.map((c) => c.card));
+  let filter = "All", all = false;
+  const draw = () => {
+    const shown = cards.filter(({ p }) => filter === "All" || p.categories.includes(filter));
+    cards.forEach((c) => (c.card.hidden = true));
+    shown.forEach((c, i) => (c.card.hidden = !all && i >= FIRST));
+    more.hidden = all || shown.length <= FIRST;
+    more.textContent = `Show all ${shown.length} projects`;
+  };
+  const filters = document.getElementById("filters");
+  ["All", "AI", "Web", "Mobile", "Robotics", "Tools"].forEach((name) => {
+    const b = el("button", { type: "button", ariaPressed: String(name === filter) }, name);
+    b.addEventListener("click", () => {
+      filter = name;
+      all = false;
+      filters.querySelectorAll("button").forEach((x) => (x.ariaPressed = String(x === b)));
+      draw();
+    });
+    filters.append(b);
+  });
+  more.addEventListener("click", () => {
+    all = true;
+    draw();
+  });
+  draw();
+
+  document.getElementById("live-apps").append(
+    ...projects.flatMap((p) => p.links.filter((l) => l.type === "live").map((l) => el("a", { href: l.url, target: "_blank", rel: "noopener" }, p.title)))
+  );
+}
+
+async function populateSkills() {
+  const { groups } = await getJson("skillset");
+  document.querySelector(".skills-container").append(
+    ...groups.map((g) => el("div.panel", {}, el("h3.mini", {}, g.name), el("ul", {}, ...g.items.map((i) => el("li", {}, i)))))
+  );
 }
 
 async function loadContributions() {
-  fetch("./assets/json/contributions.json")
-    .then((response) => response.json())
-    .then((contributionsData) => {
-      const contributions = contributionsData.data;
-      const totalContributions = contributions.totalContributions;
-      const weeks = contributions.weeks;
-
-      const totalContributionsElement = document.createElement("h4");
-      totalContributionsElement.textContent = `Total Contributions this year: ${totalContributions}`;
-      document.getElementById("legend").after(totalContributionsElement);
-
-      const contributionTable = document.getElementById("contribution-table");
-
-      // Only process weeks if they exist
-      if (weeks && weeks.length > 0) {
-        for (let dayOfWeek = 0; dayOfWeek < 7; dayOfWeek++) {
-          const row = document.createElement("tr");
-          for (
-            let weekIndex = 0;
-            weekIndex < Math.min(weeks.length, 53);
-            weekIndex++
-          ) {
-            const week = weeks[weekIndex];
-            const contributionDay =
-              week && week.contributionDays
-                ? week.contributionDays[dayOfWeek]
-                : null;
-            const contributionCount = contributionDay
-              ? contributionDay.contributionCount
-              : 0;
-            const td = document.createElement("td");
-            let contributionColor;
-            if (contributionCount <= 6) {
-              contributionColor = Math.floor(contributionCount / 2);
-            } else {
-              contributionColor = 4;
-            }
-            td.className = `contrib-color-${contributionColor}`;
-            if (weekIndex > 20) {
-              row.appendChild(td);
-            }
-          }
-          contributionTable.appendChild(row);
-        }
-      }
-    })
-    .catch(() => {
-      const totalContributionsElement = document.createElement("h4");
-      totalContributionsElement.textContent =
-        "Contributions data temporarily unavailable";
-      document.getElementById("legend").after(totalContributionsElement);
+  const { totalContributions, weeks } = (await getJson("contributions")).data;
+  document.getElementById("stat-contrib").textContent = totalContributions.toLocaleString("en");
+  document.getElementById("stat-contrib-label").textContent = "GitHub contributions this year";
+  const table = document.getElementById("contribution-table");
+  for (let day = 0; day < 7; day++) {
+    const row = el("tr");
+    weeks.slice(-53).forEach((w) => {
+      const n = w.contributionDays[day]?.contributionCount ?? 0;
+      row.append(el(`td.contrib-color-${n > 6 ? 4 : Math.ceil(n / 2)}`));
     });
+    table.append(row);
+  }
 }
 
 async function loadSocials() {
-  const socialIconsContainer = document.getElementById("social-icons");
-  const socialIconsFooterContainer = document.getElementById("social-icons-footer");
-  try {
-    const data = await fetch("./assets/json/socials.json");
-    const socials = await data.json();
-    const whiteLine = document.createElement("div");
-    whiteLine.className = "whiteline";
-    socialIconsContainer.appendChild(whiteLine);
-
-    // Populate social icons
-    socials.socials.forEach((social) => {
-      const a = document.createElement("a");
-      a.setAttribute("aria-label", social.platform);
-      if (social.faIcon) {
-        const i = document.createElement("i");
-        i.className = social.faIcon;
-        i.style.fontFamily = '"Font Awesome 6 Brands"';
-        a.appendChild(i);
-      } else if (social.imgIcon) {
-        const img = document.createElement("img");
-        img.src = social.imgIcon;
-        img.alt = social.imgAlt;
-        a.appendChild(img);
-      }
-      a.href = social.url;
-      a.target = "_blank";
-      socialIconsContainer.appendChild(a);
-      socialIconsFooterContainer.appendChild(a.cloneNode(true));
-    });
-    socialIconsContainer.appendChild(whiteLine.cloneNode(true));
-  } catch (e) {}
+  const { socials } = await getJson("socials");
+  for (const id of ["social-icons", "social-icons-footer"]) {
+    document.getElementById(id).append(
+      ...socials.map((s) => el("a", { href: s.url, target: "_blank", rel: "noopener", ariaLabel: s.platform }, el("i." + s.faIcon.replace(" ", "."))))
+    );
+  }
 }
 
-// Call the function when DOM is ready
-document.addEventListener("DOMContentLoaded", async () => {
-  await loadSocials();
-  await loadProjects();
-  await populateSkills();
-  await loadContributions();
-  generateStars();
-});
+for (const load of [loadSocials, loadProjects, populateSkills, loadContributions]) load().catch((e) => console.warn(e));
