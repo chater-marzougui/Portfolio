@@ -47,8 +47,10 @@
 .award p { font-size: 0.93rem; line-height: 1.5; color: #c3cde6; }
 .organised { margin-top: 22px; padding: 26px; }
 .organised ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 16px; }
+@media (min-width: 961px) { .organised ul.three { grid-template-columns: repeat(3, 1fr); } }
 .organised h3:not(.mini) { font-size: 1.15rem; }
 .organised .role { color: var(--link-color); font-size: 0.88rem; }
+.organised .more { margin-top: 16px; font-size: 1rem; }
 .organised p { font-size: 0.92rem; line-height: 1.5; color: #c3cde6; }
 
 @media (max-width: 960px) {
