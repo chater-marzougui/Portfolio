@@ -305,6 +305,10 @@ html:not(.webgl) .hint { display: none; }
 .hud button { cursor: pointer; }
 .hud button:hover { border-color: var(--accent-text-color); }
 #meteor-score i { color: #ff9a5c; }
+#meteor-score em { font-style: normal; color: #ffc59e; }
+#meteor-score em:empty { display: none; }
+#meteor-score.flash { border-color: #9fc2ff; box-shadow: 0 0 24px rgba(120, 165, 255, 0.7); }
+#meteor-score.flash em { color: #cfe0ff; }
 
 /* Footer */
 .footer { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 34px 20px 84px; background: rgba(6, 7, 18, 0.82); border-top: 1px solid var(--border-color); }

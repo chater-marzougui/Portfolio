@@ -16,9 +16,12 @@ noiseTex.needsUpdate = true;
 /** Every material that uses NOISE needs this uniform. */
 export const noiseU = { value: noiseTex };
 
-export const NOISE = /* glsl */ `
+export const NOISE_ONLY = /* glsl */ `
 uniform highp sampler3D uNoise;
 float noise(vec3 x){ vec3 i = floor(x), f = x-i; f = f*f*(3.-2.*f); return texture(uNoise, (i+f+.5)/32.).r; }
+`;
+/** The noise plus its layered version, which needs an OCTAVES define. */
+export const NOISE = NOISE_ONLY + /* glsl */ `
 float fbm(vec3 p){ float a=.5, s=0.; for(int i=0;i<OCTAVES;i++){ s+=a*noise(p); p=p*2.03+17.1; a*=.5; } return s; }
 `;
 
@@ -145,12 +148,81 @@ export const starFrag = /* glsl */ `
 varying vec3 vC; varying float vA;
 void main(){ float d=length(gl_PointCoord-.5); float a=smoothstep(.5,.0,d); gl_FragColor=vec4(vC, a*a*1.7*vA); }`;
 
-export const trailFrag = /* glsl */ `
-uniform float uTime, uSeed, uAlpha; varying vec2 vUv;
+// A meteor's surface: stone, metal or ice, burning on the side that faces its flight.
+export const rockVert = /* glsl */ `
+varying vec3 vP; varying vec3 vN; varying vec3 vV; varying mat3 vM;
 void main(){
-  float n = noise(vec3(vUv.x*9., vUv.y*5.-uTime*7., uSeed));
-  float v = clamp(vUv.y,0.,1.), a = pow(v,2.2)*smoothstep(1.,.8,v)*(.35+.9*n)*uAlpha;
-  vec3 col = mix(vec3(.6,.1,.85), vec3(1.05,.45,.2), pow(v,1.6));
-  gl_FragColor = vec4(col, a);
+  vP = position; vM = normalMatrix; vN = normalize(normalMatrix*normal);
+  vec4 mv = modelViewMatrix*vec4(position,1.); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv;
 }`;
+export const rockFrag = /* glsl */ `
+uniform vec3 cDark, cLight, cHot, uLight, uDir; uniform float uHeat, uShine, uSeed, uTime;
+varying vec3 vP; varying vec3 vN; varying vec3 vV; varying mat3 vM;
+float grain(vec3 p){ return noise(p*4.+uSeed)*.5 + noise(p*9.+uSeed)*.32 + noise(p*21.+uSeed)*.18; }
+void main(){
+  float g = grain(vP); const float e = .05;
+  vec3 slope = vec3(grain(vP+vec3(e,0,0)), grain(vP+vec3(0,e,0)), grain(vP+vec3(0,0,e))) - g;
+  vec3 N = normalize(normalize(vN) - normalize(vM*slope+1e-5)*length(slope)/e*.38);
+  vec3 L = normalize(uLight), V = normalize(vV);
+  float dif = max(dot(N,L),0.), spec = pow(max(dot(N,normalize(L+V)),0.), 24.);
+  vec3 base = mix(cDark, cLight, smoothstep(.3,.7,g));
+  vec3 col = base*(dif*1.7+.05) + spec*uShine*(cLight+.25);
+  float nose = smoothstep(-.15,1.,dot(normalize(vN), uDir)); // 1 at the leading edge
+  float flick = .8+.35*noise(vec3(uTime*9.,uSeed,0.));
+  float crack = smoothstep(.12,.0,abs(g-.47));
+  col += uHeat*flick*(cHot*nose*nose*1.5 + mix(cHot,vec3(1.,.85,.6),.4)*crack*(.2+nose));
+  float rim = pow(1.-max(dot(normalize(vN),V),0.),2.5);
+  col += cHot*rim*uHeat*.7 + vec3(.25,.35,.7)*rim*.12;
+  gl_FragColor = vec4(col,1.);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}`;
+
+// The glowing gas around and behind it, on a flat sheet. 1 unit = the rock's radius, flight towards +x.
+export const trailVert = /* glsl */ `
+varying vec2 vQ; void main(){ vQ = position.xy; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`;
+export const trailFrag = /* glsl */ `
+uniform float uTime, uSeed, uAlpha, uLen, uWide, uCore, uGlow, uFlow; uniform vec3 cHot, cCool; varying vec2 vQ;
+void main(){
+  float x = -vQ.x, t = clamp(x/uLen,0.,1.), r = abs(vQ.y);
+  float n1 = noise(vec3(vQ.x*.45+uTime*uFlow, vQ.y*1.3, uSeed));
+  float n2 = noise(vec3(vQ.x*1.1+uTime*uFlow*1.8, vQ.y*4.5, uSeed+9.));
+  float n3 = noise(vec3(vQ.x*3.1+uTime*uFlow*2.6, vQ.y*9., uSeed+20.));
+  float w = uWide*mix(1.12,.1,pow(t,.65))*(.7+.6*n1);
+  float sheath = exp(-pow(r/w,2.)), core = exp(-pow(r/(w*.36),2.));
+  float fall = pow(1.-t,2.1)*smoothstep(-1.35,-.1,x);
+  float gas = sheath*(.12+.95*n2*n3*2.)*fall;
+  float beam = core*uCore*fall*(.7+.5*n2);
+  float head = exp(-dot(vQ,vQ)*.62)*uGlow;
+  float edge = smoothstep(3.,1.6,r)*smoothstep(3.,1.6,vQ.x);
+  vec3 col = mix(cCool,cHot,clamp(1.2-t*2.4,0.,1.))*gas + mix(cHot,vec3(1.,.93,.85),.5)*beam + cHot*head;
+  gl_FragColor = vec4(col*edge, uAlpha);
+}`;
+
+// Flash: a line of light from where it started to where it is now.
+export const flashFrag = /* glsl */ `
+uniform float uFade, uSeed, uAspect; varying vec2 vUv;
+void main(){
+  float y = (vUv.y-.5)*2., s = clamp(vUv.x,0.,1.);
+  float taper = mix(.08,.55,s)*sqrt(clamp((1.-s)*uAspect*.8,0.,1.))+.004; // closes to a point at the tip
+  float line = exp(-pow(y/(taper*.16),2.)), halo = exp(-pow(y/taper,2.));
+  float broken = mix(1., smoothstep(.25,.6,noise(vec3(s*uAspect*.35,uSeed,uFade*1.5))), 1.-uFade); // breaks up as it dies
+  float a = pow(s,1.3)*broken*uFade;
+  gl_FragColor = vec4(vec3(1.5,1.6,1.8)*line + vec3(.22,.38,1.3)*halo*.55, a);
+}`;
+export const flareFrag = /* glsl */ `
+uniform float uFade; varying vec2 vUv;
+void main(){
+  vec2 p = (vUv-.5)*2.; float r = length(p);
+  float glow = exp(-r*r*16.) + .3*exp(-r*4.5);
+  float rays = exp(-abs(p.y)*60.)*exp(-abs(p.x)*3.4) + .6*exp(-abs(p.x)*60.)*exp(-abs(p.y)*5.);
+  gl_FragColor = vec4(vec3(.75,.88,1.4)*(glow*1.5+rays), uFade*smoothstep(1.,.6,r));
+}`;
+
+export const sparkVert = /* glsl */ `
+attribute vec3 color; attribute float size; uniform float uPx; varying vec3 vC;
+void main(){ vC = color; vec4 mv = modelViewMatrix*vec4(position,1.); gl_PointSize = size*uPx/max(-mv.z,1.); gl_Position = projectionMatrix*mv; }`;
+export const sparkFrag = /* glsl */ `
+varying vec3 vC; void main(){ float d = length(gl_PointCoord-.5)*2.; gl_FragColor = vec4(vC, exp(-d*d*4.)*smoothstep(1.,.7,d)); }`;
+
 export const uvVert = /* glsl */ `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`;

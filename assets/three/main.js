@@ -95,8 +95,14 @@ async function start() {
   const turn = (o, dx, dy) => { o.rotateOnWorldAxis(Y, dx); o.rotateOnWorldAxis(X, dy); };
 
   // ---- meteors
-  let score = 0; const scoreEl = $("#meteor-score");
-  const meteors = makeMeteors(scene, { count: mobile ? 3 : 7, onHit() { score++; scoreEl.hidden = false; scoreEl.querySelector("b").textContent = score; } });
+  let score = 0, labelTimer = 0; const scoreEl = $("#meteor-score");
+  const meteors = makeMeteors(scene, { max: mobile ? 4 : 7, onHit(kind, name) {
+    score++; scoreEl.hidden = false; scoreEl.querySelector("b").textContent = score;
+    const label = scoreEl.querySelector("em"); label.textContent = kind === "flash" ? "Flash caught!" : name;
+    scoreEl.classList.toggle("flash", kind === "flash"); clearTimeout(labelTimer); labelTimer = setTimeout(() => { label.textContent = ""; scoreEl.classList.remove("flash"); }, 1800);
+  } });
+
+  window.spaceMeteors = { kinds: meteors.kinds, launch: (kind) => meteors.launch(kind, half), alive: meteors.alive };
 
   // ---- pointer control
   const ndc = new T.Vector2(), mouse = new T.Vector2(), look = new T.Vector2();
@@ -177,7 +183,7 @@ async function start() {
       a.group.updateMatrixWorld(true);
       if (!(a === sysA && dialog?.open)) a.update(dt, time, r, scale);
     }
-    if (dt) meteors.update(dt, time, half);
+    if (dt) meteors.update(dt, time, half, H * ratio);
     composer ? composer.render(dt) : renderer.render(scene, camera);
 
     // too slow for this computer: drop the resolution first, then the glow (one-off hiccups don't count)
